@@ -1,0 +1,36 @@
+{
+  "appId": "com.cmwf.app",
+  "appName": "ᑕᗰᗯᖴ",
+  "webDir": "www",
+  "server": {
+    "url": "https://cmwf-2fo.pages.dev/index.html",
+    "cleartext": false,
+    "errorPath": "offline.html"
+  },
+  "android": {
+    "appendUserAgent": "CMWFApp/1.0",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 900,
+      "launchAutoHide": true,
+      "backgroundColor": "#FEF6E9",
+      "showSpinner": false,
+      "androidScaleType": "CENTER_CROP"
+    },
+    "StatusBar": {
+      "overlaysWebView": false,
+      "style": "LIGHT",
+      "backgroundColor": "#FEF6E9"
+    },
+    "Keyboard": {
+      "resizeOnFullScreen": true
+    },
+    "LocalNotifications": {
+      "iconColor": "#F26B1D"
+    }
+  }
+}
