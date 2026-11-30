@@ -1,0 +1,64 @@
+name: Build ᑕᗰᗯᖴ APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      # same signing key every build, so a new APK installs over the old one (keeps you logged in)
+      - name: Signing key
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: cmwf-signing-key-v1
+
+      - name: Install
+        run: npm install --no-audit --no-fund
+
+      - name: Make the Android project
+        run: |
+          npx cap add android
+          node scripts/patch-android.js
+          npx cap sync android
+
+      - name: Build APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+          cp app/build/outputs/apk/debug/app-debug.apk ../cmwf.apk
+
+      - name: Keep the APK (Actions tab)
+        uses: actions/upload-artifact@v4
+        with:
+          name: cmwf-apk
+          path: cmwf.apk
+
+      - name: Publish to Releases (easy phone download)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: ᑕᗰᗯᖴ 1.0.${{ github.run_number }}
+          body: Download **cmwf.apk** below on your Android phone and open it to install.
+          files: cmwf.apk
+          make_latest: true
