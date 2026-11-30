@@ -12,18 +12,16 @@ jobs:
   apk:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
-
-      - uses: android-actions/setup-android@v3
 
       # same signing key every build, so a new APK installs over the old one (keeps you logged in)
       - name: Signing key
@@ -31,6 +29,9 @@ jobs:
         with:
           path: ~/.android/debug.keystore
           key: cmwf-signing-key-v1
+
+      - name: Android SDK check
+        run: echo "ANDROID_HOME=$ANDROID_HOME" && ls "$ANDROID_HOME/platforms"
 
       - name: Install
         run: npm install --no-audit --no-fund
